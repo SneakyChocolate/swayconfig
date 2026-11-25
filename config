@@ -78,8 +78,18 @@ bindsym $mod+alt+s exec sh -c 'pkill orca || exec orca'
 bindsym $mod+Shift+c reload
 bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
 bindsym ctrl+alt+Delete exec swaymsg exit
-# No sway equivalent for Mod+Shift+Slash (hotkey overlay), Mod+O (overview)
-# or Mod+Escape (shortcut inhibitor).
+# No sway equivalent for Mod+Shift+Slash (hotkey overlay) or Mod+Escape
+# (shortcut inhibitor); Mod+O is reused below for the swap mark.
+
+### Window rules
+
+# Popup/tooltip windows should not steal focus. These criteria are X11
+# window_type based and deliberately do not match regular Wayland apps.
+no_focus [window_type="notification"]
+no_focus [window_type="tooltip"]
+no_focus [window_type="menu"]
+# Safety net: fuzzel must always be focused when spawned.
+for_window [app_id="fuzzel"] focus
 
 ### Focus and movement (niri Mod+H/L, arrows, J/K)
 
@@ -92,6 +102,9 @@ bindsym $mod+Up focus up
 # niri J/K fall through to the next/previous workspace at a column edge.
 bindsym $mod+j exec $scripts/focus-vertical.sh down
 bindsym $mod+k exec $scripts/focus-vertical.sh up
+# Navigate the container tree (useful with split/tabbed/stacked layouts).
+bindsym $mod+a focus parent
+bindsym $mod+Shift+a focus child
 
 bindsym $mod+Ctrl+h move left
 bindsym $mod+Ctrl+Left move left
@@ -127,6 +140,8 @@ bindsym $mod+Shift+Ctrl+k move container to output up
 bindsym $mod+Shift+Ctrl+Up move container to output up
 bindsym $mod+Shift+Ctrl+l move container to output right
 bindsym $mod+Shift+Ctrl+Right move container to output right
+bindsym $mod+Ctrl+o move workspace to output right
+bindsym $mod+Ctrl+Shift+o move workspace to output left
 
 ### Workspaces
 
@@ -180,6 +195,7 @@ bindsym $mod+Ctrl+Shift+button4 move left
 # Dynamically named workspaces (niri Mod+G / Mod+Shift+G).
 bindsym $mod+g exec $scripts/workspace.sh fuzzy
 bindsym $mod+Shift+g exec $scripts/workspace.sh unname
+bindsym $mod+Tab workspace back_and_forth
 
 ### Sizing, floating, layout
 
@@ -195,11 +211,44 @@ bindsym $mod+Shift+f fullscreen toggle
 bindsym $mod+Ctrl+f exec $scripts/resize-preset.sh maximize
 bindsym $mod+v floating toggle
 bindsym $mod+Shift+v focus mode_toggle
-bindsym $mod+w layout toggle tabbed
-# Sway-specific: make the focused container a vertical stack ("column") so
-# Mod+Down/Up and Mod+Ctrl+Down/Up navigate/reorder windows like niri does.
+# Explore every sway layout: split, tabbed and stacked.
+bindsym $mod+w layout tabbed
+bindsym $mod+Shift+w layout stacking
+bindsym $mod+e layout toggle all
+bindsym $mod+Ctrl+e layout toggle split
 bindsym $mod+s layout splitv
 bindsym $mod+Shift+s layout splith
+bindsym $mod+Ctrl+s layout default
+# Sway-specific scratchpad: hide a window and bring it back later.
+bindsym $mod+Ctrl+minus move scratchpad
+bindsym $mod+Ctrl+Shift+minus scratchpad show
+
+### Power navigation
+
+# Marks: set with Mod+Shift+1..9, jump with Mod+Ctrl+Shift+1..9.
+bindsym $mod+Shift+1 mark --add --toggle 1
+bindsym $mod+Ctrl+Shift+1 [con_mark="1"] focus
+bindsym $mod+Shift+2 mark --add --toggle 2
+bindsym $mod+Ctrl+Shift+2 [con_mark="2"] focus
+bindsym $mod+Shift+3 mark --add --toggle 3
+bindsym $mod+Ctrl+Shift+3 [con_mark="3"] focus
+bindsym $mod+Shift+4 mark --add --toggle 4
+bindsym $mod+Ctrl+Shift+4 [con_mark="4"] focus
+bindsym $mod+Shift+5 mark --add --toggle 5
+bindsym $mod+Ctrl+Shift+5 [con_mark="5"] focus
+bindsym $mod+Shift+6 mark --add --toggle 6
+bindsym $mod+Ctrl+Shift+6 [con_mark="6"] focus
+bindsym $mod+Shift+7 mark --add --toggle 7
+bindsym $mod+Ctrl+Shift+7 [con_mark="7"] focus
+bindsym $mod+Shift+8 mark --add --toggle 8
+bindsym $mod+Ctrl+Shift+8 [con_mark="8"] focus
+bindsym $mod+Shift+9 mark --add --toggle 9
+bindsym $mod+Ctrl+Shift+9 [con_mark="9"] focus
+# Swap the focused container with a marked window.
+bindsym $mod+o mark --add --toggle swap
+bindsym $mod+Shift+o swap container with mark swap
+# Keep a floating window visible across workspaces.
+bindsym $mod+Shift+t sticky toggle
 
 # No sway equivalents for niri's consume/expel or column centering binds.
 

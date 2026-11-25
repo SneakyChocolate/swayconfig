@@ -16,7 +16,7 @@ case "${1:-}" in
         ;;
     window)
         geometry=$(swaymsg -t get_tree \
-            | jq -r '.. | select(type == "object" and .type == "con" and .focused == true) | .rect | "\(.x),\(.y) \(.width)x\(.height)"' \
+            | jq -r '.. | select(type == "object" and (.type == "con" or .type == "floating_con") and .focused == true) | .rect | "\(.x),\(.y) \(.width)x\(.height)"' \
             | head -n 1)
         [ -n "$geometry" ] || { echo "no focused window found" >&2; exit 1; }
         grim -g "$geometry" "$file"

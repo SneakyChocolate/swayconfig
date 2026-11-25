@@ -5,13 +5,13 @@ set -euo pipefail
 TREE=$(swaymsg -t get_tree)
 
 focused_dimensions() {
-    jq -r '.. | select(type == "object" and .type == "con" and .focused == true) | .rect | "\(.width)\t\(.height)"' \
+    jq -r '.. | select(type == "object" and (.type == "con" or .type == "floating_con") and .focused == true) | .rect | "\(.width)\t\(.height)"' \
         <<<"$TREE" | head -n 1
 }
 
 workspace_dimensions() {
     jq -r '
-        def has_focus: any(..; type == "object" and .type == "con" and .focused == true);
+        def has_focus: any(..; type == "object" and (.type == "con" or .type == "floating_con") and .focused == true);
         .. | select(type == "object" and .type == "workspace" and has_focus) |
         .rect | "\(.width)\t\(.height)"
     ' <<<"$TREE" | head -n 1

@@ -5,13 +5,13 @@ set -euo pipefail
 
 focused_id() {
     swaymsg -t get_tree \
-        | jq -r '.. | select(type == "object" and .type == "con" and .focused == true) | .id' \
+        | jq -r '.. | select(type == "object" and (.type == "con" or .type == "floating_con") and .focused == true) | .id' \
         | head -n 1
 }
 
 focused_position() {
     swaymsg -t get_tree \
-        | jq -r '.. | select(type == "object" and .type == "con" and .focused == true) | .rect | "\(.x),\(.y)"' \
+        | jq -r '.. | select(type == "object" and (.type == "con" or .type == "floating_con") and .focused == true) | .rect | "\(.x),\(.y)"' \
         | head -n 1
 }
 
