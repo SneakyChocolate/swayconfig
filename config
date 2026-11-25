@@ -1,0 +1,302 @@
+# Default config for sway
+#
+# Copy this to ~/.config/sway/config and edit it to your liking.
+#
+# Read `man 5 sway` for a complete reference.
+
+### Variables
+#
+# Logo key. Use Mod1 for Alt.
+set $mod Mod4
+# Home row direction keys, like vim
+set $left h
+set $down j
+set $up k
+set $right l
+# Your preferred terminal emulator
+set $term alacritty
+# Your preferred application launcher
+set $menu fuzzel
+
+### Output configuration
+#
+# Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
+output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
+#
+# Example configuration:
+#
+#   output HDMI-A-1 resolution 1920x1080 position 1920,0
+#
+# You can get the names of your outputs by running: swaymsg -t get_outputs
+
+### Idle configuration
+#
+# Example configuration:
+#
+# exec swayidle -w \
+#          timeout 300 'swaylock -f -c 000000' \
+#          timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+#          before-sleep 'swaylock -f -c 000000'
+#
+# This will lock your screen after 300 seconds of inactivity, then turn off
+# your displays after another 300 seconds, and turn your screens back on when
+# resumed. It will also lock your screen before your computer goes to sleep.
+
+### Input configuration
+#
+# Example configuration:
+#
+#   input type:touchpad {
+#       dwt enabled
+#       tap enabled
+#       natural_scroll enabled
+#       middle_emulation enabled
+#   }
+#
+#   input type:keyboard {
+#       xkb_layout "eu"
+#   }
+#
+# You can also configure each device individually.
+# Read `man 5 sway-input` for more information about this section.
+
+### Key bindings
+#
+# Mirrors the base niri keybindings where possible.
+# Not ported (no sway equivalent): overview (Mod+O), column consume/expel,
+# preset column widths, center-column, workspace reordering,
+# keyboard-shortcuts-inhibit toggle, hotkey overlay.
+#
+# Basics:
+#
+    # Start a terminal
+    bindsym $mod+Return exec $term
+    bindsym $mod+t exec $term
+
+    # Kill focused window (niri: Mod+Q close-window)
+    bindsym $mod+q kill
+
+    # Start your launcher
+    bindsym $mod+d exec $menu
+
+    # Lock the screen
+    bindsym $mod+alt+l exec swaylock
+
+    # Drag floating windows by holding down $mod and left mouse button.
+    # Resize them with right mouse button + $mod.
+    floating_modifier $mod normal
+
+    # Reload the configuration file
+    bindsym $mod+Shift+c reload
+
+    # Exit sway (logs you out of your Wayland session)
+    bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+    bindsym ctrl+alt+Delete exec swaymsg exit
+
+    # Toggle the screen reader
+    bindsym $mod+alt+s exec sh -c 'pkill orca || exec orca'
+#
+# Moving around:
+#
+    # Move your focus around
+    bindsym $mod+$left focus left
+    bindsym $mod+$down focus down
+    bindsym $mod+$up focus up
+    bindsym $mod+$right focus right
+    # Or use $mod+[up|down|left|right]
+    bindsym $mod+Left focus left
+    bindsym $mod+Down focus down
+    bindsym $mod+Up focus up
+    bindsym $mod+Right focus right
+
+    # Move the focused window with the same, but add Ctrl
+    bindsym $mod+Ctrl+$left move left
+    bindsym $mod+Ctrl+$down move down
+    bindsym $mod+Ctrl+$up move up
+    bindsym $mod+Ctrl+$right move right
+    # Ditto, with arrow keys
+    bindsym $mod+Ctrl+Left move left
+    bindsym $mod+Ctrl+Down move down
+    bindsym $mod+Ctrl+Up move up
+    bindsym $mod+Ctrl+Right move right
+
+    # Focus the monitor in the given direction
+    bindsym $mod+Shift+$left focus output left
+    bindsym $mod+Shift+$down focus output down
+    bindsym $mod+Shift+$up focus output up
+    bindsym $mod+Shift+$right focus output right
+    bindsym $mod+Shift+Left focus output left
+    bindsym $mod+Shift+Down focus output down
+    bindsym $mod+Shift+Up focus output up
+    bindsym $mod+Shift+Right focus output right
+
+    # Move the focused window to the monitor in the given direction
+    bindsym $mod+Shift+Ctrl+$left move container to output left
+    bindsym $mod+Shift+Ctrl+$down move container to output down
+    bindsym $mod+Shift+Ctrl+$up move container to output up
+    bindsym $mod+Shift+Ctrl+$right move container to output right
+    bindsym $mod+Shift+Ctrl+Left move container to output left
+    bindsym $mod+Shift+Ctrl+Down move container to output down
+    bindsym $mod+Shift+Ctrl+Up move container to output up
+    bindsym $mod+Shift+Ctrl+Right move container to output right
+#
+# Workspaces:
+#
+    # Switch to workspace
+    bindsym $mod+1 workspace number 1
+    bindsym $mod+2 workspace number 2
+    bindsym $mod+3 workspace number 3
+    bindsym $mod+4 workspace number 4
+    bindsym $mod+5 workspace number 5
+    bindsym $mod+6 workspace number 6
+    bindsym $mod+7 workspace number 7
+    bindsym $mod+8 workspace number 8
+    bindsym $mod+9 workspace number 9
+    bindsym $mod+0 workspace number 10
+    # Move focused container to workspace
+    bindsym $mod+Ctrl+1 move container to workspace number 1
+    bindsym $mod+Ctrl+2 move container to workspace number 2
+    bindsym $mod+Ctrl+3 move container to workspace number 3
+    bindsym $mod+Ctrl+4 move container to workspace number 4
+    bindsym $mod+Ctrl+5 move container to workspace number 5
+    bindsym $mod+Ctrl+6 move container to workspace number 6
+    bindsym $mod+Ctrl+7 move container to workspace number 7
+    bindsym $mod+Ctrl+8 move container to workspace number 8
+    bindsym $mod+Ctrl+9 move container to workspace number 9
+    bindsym $mod+Ctrl+0 move container to workspace number 10
+
+    # Focus the next / previous workspace
+    bindsym $mod+u workspace next
+    bindsym $mod+i workspace prev
+    bindsym $mod+Page_Down workspace next
+    bindsym $mod+Page_Up workspace prev
+
+    # Move the focused container to the next / previous workspace
+    bindsym $mod+Ctrl+u move container to workspace next
+    bindsym $mod+Ctrl+i move container to workspace prev
+    bindsym $mod+Ctrl+Page_Down move container to workspace next
+    bindsym $mod+Ctrl+Page_Up move container to workspace prev
+
+    # Sway workspaces don't reorder, so niri's move-workspace-down/up
+    # (Mod+Shift+U/I, Mod+Shift+Page_Down/Up) has no equivalent.
+
+    # Scroll to switch workspaces (niri: Mod+WheelScroll)
+    bindsym $mod+button5 workspace next
+    bindsym $mod+button4 workspace prev
+    bindsym $mod+Ctrl+button5 move container to workspace next
+    bindsym $mod+Ctrl+button4 move container to workspace prev
+#
+# Sizing:
+#
+    # Enter resize mode (niri uses Mod+R for preset widths; sway has no presets)
+    bindsym $mod+r mode "resize"
+
+    # Finer width / height adjustments
+    bindsym $mod+minus resize shrink width 10 ppt
+    bindsym $mod+equal resize grow width 10 ppt
+    bindsym $mod+Shift+minus resize shrink height 10 ppt
+    bindsym $mod+Shift+equal resize grow height 10 ppt
+
+    # Fullscreen (niri: Mod+Shift+F fullscreen-window)
+    bindsym $mod+Shift+f fullscreen toggle
+    bindsym $mod+f fullscreen toggle
+#
+# Floating:
+#
+    # Toggle the current focus between tiling and floating mode
+    bindsym $mod+v floating toggle
+
+    # Swap focus between the tiling area and the floating area
+    bindsym $mod+Shift+v focus mode_toggle
+#
+# Layout stuff (sway-specific extras, keys not used by niri):
+#
+    bindsym $mod+b splith
+    bindsym $mod+s layout stacking
+    bindsym $mod+w layout toggle tabbed
+    bindsym $mod+e layout toggle split
+
+    # Move focus to the parent container
+    bindsym $mod+a focus parent
+#
+# Scratchpad (sway-specific, moved off niri's Mod+minus/Mod+Shift+minus):
+#
+    # Move the currently focused window to the scratchpad
+    bindsym $mod+Ctrl+Shift+minus move scratchpad
+
+    # Show the next scratchpad window or hide the focused scratchpad window.
+    bindsym $mod+Ctrl+minus scratchpad show
+#
+# Monitor power:
+#
+    # Toggle monitors off/on (niri: Mod+Shift+P power-off-monitors)
+    bindsym $mod+Shift+p output * power toggle
+#
+# Resizing containers:
+#
+mode "resize" {
+    # left will shrink the containers width
+    # right will grow the containers width
+    # up will shrink the containers height
+    # down will grow the containers height
+    bindsym $left resize shrink width 10px
+    bindsym $down resize grow height 10px
+    bindsym $up resize shrink height 10px
+    bindsym $right resize grow width 10px
+
+    # Ditto, with arrow keys
+    bindsym Left resize shrink width 10px
+    bindsym Down resize grow height 10px
+    bindsym Up resize shrink height 10px
+    bindsym Right resize grow width 10px
+
+    # Return to default mode
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+#
+# Utilities:
+#
+    # Special keys to adjust volume via PulseAudio
+    bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
+    bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -5%
+    bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +5%
+    bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
+
+    # Special keys to control media via playerctl
+    bindsym --locked XF86AudioPlay exec playerctl play-pause
+    bindsym --locked XF86AudioPause exec playerctl play-pause
+    bindsym --locked XF86AudioPrev exec playerctl previous
+    bindsym --locked XF86AudioNext exec playerctl next
+    bindsym --locked XF86AudioStop exec playerctl stop
+
+    # Special keys to adjust brightness via brightnessctl
+    bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+    bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+
+    # Special keys to take screenshots with grim
+    # (niri: Print = pick area, Ctrl+Print = full screen, Alt+Print = window)
+    bindsym Print exec grim
+    bindsym ctrl+Print exec grim
+    # Screenshot of the focused window (requires jq):
+    # bindsym alt+Print exec grim -g "$(swaymsg -t get_tree | jq -r '.. | select(.focused?) | .rect | "\(.x),\(.y) \(.width)x\(.height)"')"
+
+#
+# Status Bar:
+#
+# Read `man 5 sway-bar` for more information about this section.
+bar {
+    position top
+
+    # When the status_command prints a new line to stdout, swaybar updates.
+    # The default just shows the current date and time.
+    status_command while date +'%Y-%m-%d %X'; do sleep 1; done
+
+    colors {
+        statusline #ffffff
+        background #323232
+        inactive_workspace #32323200 #32323200 #5c5c5c
+    }
+}
+
+include /etc/sway/config.d/*
