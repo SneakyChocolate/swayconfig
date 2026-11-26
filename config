@@ -219,6 +219,11 @@ bindsym $mod+Ctrl+e layout toggle split
 bindsym $mod+s layout splitv
 bindsym $mod+Shift+s layout splith
 bindsym $mod+Ctrl+s layout default
+# Set split direction on the focused container (for nesting), without relayouting siblings.
+bindsym $mod+b split vertical
+bindsym $mod+Shift+b split horizontal
+bindsym $mod+Ctrl+b split toggle
+bindsym $mod+alt+b split none
 # Sway-specific scratchpad: hide a window and bring it back later.
 bindsym $mod+Ctrl+minus move scratchpad
 bindsym $mod+Ctrl+Shift+minus scratchpad show
