@@ -54,18 +54,30 @@ mouse_warping container
 
 ### Layout and theme
 
-gaps inner 4
-gaps outer 4
+gaps inner 2
+gaps outer 2
 default_border pixel 2
 hide_edge_borders none
 floating_modifier $mod normal
 
-# Solid-color approximation of the noctalia/niri gradients.
+# Rainbow focus gradient: purple (active) -> blue (parent of active,
+# tab/stack title) -> green (last-focused window in an inactive container or
+# output) -> yellow (everything else/inactive).
+set $c_bg       #0b0e14
+set $c_fg       #ffffff
+set $c_muted    #888888
+set $c_purple   #bd93f9
+set $c_blue     #61afef
+set $c_green    #50fa7b
+set $c_yellow   #ffd43b
+set $c_urgent   #d95757
+
 client.background        #000000
-client.focused           #e6b450 #0b0e14 #ffffff #e6b450 #e6b450
-client.focused_inactive  #e6b450 #0b0e14 #ffffff #e6b450 #0b0e14
-client.unfocused         #0b0e14 #0b0e14 #888888 #0b0e14 #0b0e14
-client.urgent            #d95757 #d95757 #ffffff #d95757 #d95757
+client.focused           $c_purple $c_bg $c_fg    $c_purple $c_purple
+client.focused_tab_title $c_blue   $c_bg $c_fg
+client.focused_inactive  $c_green  $c_bg $c_fg    $c_green  $c_green
+client.unfocused         $c_yellow $c_bg $c_muted $c_yellow $c_yellow
+client.urgent            $c_urgent $c_urgent $c_fg $c_urgent $c_urgent
 
 ### Launch and system
 
